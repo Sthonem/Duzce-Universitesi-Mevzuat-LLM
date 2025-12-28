@@ -1,0 +1,1 @@
+# Duzce-Universitesi-Mevzuat-LLM
