@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duzce-mevzuat-llm-reference"
+version = "0.1.0"
+description = "Reference configuration, dataset schema validation, evaluation metrics, and QLoRA training entrypoint for arXiv:2601.16219."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+  "unsloth>=2025.1",
+  "trl>=0.12",
+  "datasets>=3.0",
+  "transformers>=4.46",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

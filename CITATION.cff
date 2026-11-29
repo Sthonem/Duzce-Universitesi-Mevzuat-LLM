@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you reference this paper or pipeline in your work, please cite it as below."
+title: "Domain Specific Specialization in Low-Resource Settings: The Efficacy of Offline Response-Based Knowledge Distillation in Large Language Models"
+type: software
+authors:
+  - family-names: Aslan
+    given-names: Erdem
+    affiliation: Düzce University
+  - family-names: Erdoğmuş
+    given-names: Pakize
+    affiliation: Düzce University
+url: "https://arxiv.org/abs/2601.16219"
+repository-code: "https://github.com/Sthonem/Duzce-Universitesi-Mevzuat-LLM"
+license: MIT
+year: 2026
+identifiers:
+  - type: other
+    value: "arXiv:2601.16219"
+    description: "arXiv e-print cs.CL"
+keywords:
+  - large language models
+  - knowledge distillation
+  - domain adaptation
+  - qlora
+  - unsloth
+  - low-resource settings

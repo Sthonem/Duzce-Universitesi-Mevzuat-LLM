@@ -9,9 +9,12 @@ This repository is the landing page for the arXiv preprint:
 Authors: Erdem Aslan, Pakize Erdoğmuş
 
 arXiv:2601.16219 [cs.CL], version 1, submitted 5 January 2026.
-[Abstract](https://arxiv.org/abs/2601.16219) | [PDF](https://arxiv.org/pdf/2601.16219)
+[![CI](https://github.com/Sthonem/Duzce-Universitesi-Mevzuat-LLM/actions/workflows/ci.yml/badge.svg)](https://github.com/Sthonem/Duzce-Universitesi-Mevzuat-LLM/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Status:** this repository does not contain the code or the data set yet. It holds only this README. Everything below summarises what the paper reports; none of it can be reproduced from this repository.
+[Abstract](https://arxiv.org/abs/2601.16219) | [PDF](https://arxiv.org/pdf/2601.16219) | [Citation](CITATION.cff)
+
+> **Status:** this repository provides `CITATION.cff`, an MIT [LICENSE](LICENSE), and a tested `reference/` Unsloth QLoRA configuration, Phase III context-grounded schema validator, and tier-evaluation summary implementation matching Table 4 & Table 6 of the paper. The original Düzce University regulation corpus and fine-tuned model weights are not redistributed here.
 
 ## Summary
 
@@ -54,6 +57,21 @@ The paper gives one failure as an example. Asked "My GPA is 2.00; can I take cou
 - The evaluation covers only Düzce University regulations. Generalization to other institutions is untested.
 - The 7B model shows arithmetic reasoning failures (66.7% on numerical comparisons).
 - The knowledge is static: the fine-tuned model has to be retrained when the regulations change.
+
+## Reference Pipeline Quickstart
+
+The `reference/` package mirrors the Table 4 hyperparameters, Phase III context-grounded JSONL schema, and Table 6 tier evaluation summary:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install ".[dev]"
+pytest -q
+
+# CPU dry-run validation against the illustrative schema sample
+python -m reference.train_qlora --dataset examples/sample_phase3.jsonl --dry-run
+```
+
+For full 4-bit QLoRA training on a CUDA GPU, install `pip install ".[train]"` and supply a Phase III JSONL corpus.
 
 ## Citation
 
